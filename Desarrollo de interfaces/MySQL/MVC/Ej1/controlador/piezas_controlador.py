@@ -1,4 +1,4 @@
-from modelo.piezasdb import (
+from Ej1.modelo.piezasdb import (
     obtener_piezas,
     obtener_tipos
 )

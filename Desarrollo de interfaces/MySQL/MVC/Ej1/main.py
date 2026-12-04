@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QApplication
 
-from vista.ventana import MainWindow
-from controlador.piezas_controlador import Controller
+from Ej1.vista.ventana import MainWindow
+from Ej1.controlador.piezas_controlador import Controller
 
 
 

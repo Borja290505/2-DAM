@@ -1,4 +1,4 @@
-from modelo.conexion import conectar
+from Ej1.modelo.conexion import conectar
 
 def obtener_piezas():
 
