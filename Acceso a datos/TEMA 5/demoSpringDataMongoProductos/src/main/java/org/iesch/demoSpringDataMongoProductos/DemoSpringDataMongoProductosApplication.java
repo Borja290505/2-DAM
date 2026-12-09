@@ -22,20 +22,36 @@ public class DemoSpringDataMongoProductosApplication implements CommandLineRunne
 
 	@Override
 	public void run(String... args) throws Exception {
-		/*Producto producto = Producto.builder().sku("BY1258XCAy")
-			.nombre("Coche juguete").categoria("Juguetes").precio(15.99).stock(12).build();
-		productoRepository.save(producto);
-		*/
+		System.out.println("---- LIMPIEZA ----");
+		productoRepository.deleteAll();
 
-		/*
-		List<Producto> productoList = productoRepository.findAll();
-		System.out.println(productoList);
-		 */
+		System.out.println("---- CRUD BASICO ----");
+		Producto p1 = Producto.builder().sku("TEC-001").nombre("Teclado mecanico").categoria("Perifericos").precio(89.99).stock(15).etiquetas(List.of("gamming","mecanico","usb")).build();
+		Producto p2 = Producto.builder().sku("MON-001").nombre("Monitor 27 4K IPS").categoria("Mo,itores").precio(350.0).stock(8).etiquetas(List.of("4k","ips","oficina")).build();
+		Producto p3 = Producto.builder().sku("RAT-001").nombre("Raton inalambrico ergonomico").categoria("Ratones").precio(50.0).stock(0).etiquetas(List.of("inalambrico","Raton","ergonomico")).build();
 
-		//Update
-		Producto producto = productoRepository.findById("6b0727c0f59f202771b06567").get();
-		System.out.println(producto);
-		productoRepository.deleteById("6b0727c0f59f202771b06567");
+
+		productoRepository.saveAll(List.of(p1,p2,p3));
+
+
+		System.out.println("---- SACAMOS BBDD ----");
+		System.out.println("Nº PRODUCTOS GUARDADOS: " + productoRepository.count());
+		System.out.println("---- MOSTRAMOS ----");
+		System.out.println(productoRepository.findAll());
+
+		p1.setPrecio(79.99);
+		Optional<Producto> id_p1 = productoRepository.findById(p1.getId());
+
+		if (id_p1.isPresent()){
+			Producto productoBBDD = id_p1.get();
+			System.out.println("Muestro el Dirty Checking");
+			System.out.println("---- ACTUALIZAMOS LA BBDD ----");
+			productoRepository.save(p1);
+			System.out.println("CONFIRMAMOS EL CAMBIO");
+			Producto productoTrasUpdate = productoRepository.findById(p1.getId()).orElseThrow(()-> new IllegalArgumentException("No se ha encontrado"));
+			System.out.println(productoTrasUpdate);
+		}
+
 
 	}
 
