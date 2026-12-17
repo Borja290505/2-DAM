@@ -9,3 +9,19 @@ def obtener_productos():
     cursor.close()
     con.close()
     return resultado
+
+def insertar_producto(nombre, precio, cantidad, cat1, cat2, wifi, bluetooth, estado):
+    conexion = conectar() 
+    cursor = conexion.cursor()
+    
+    sql = """
+        INSERT INTO productos (Producto, Precio, Ventas, Categoria, Marca, Wifi, Bluetooth, Estado)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+    """
+    valores = (nombre, precio, cantidad, cat1, cat2, wifi, bluetooth, estado)
+    
+    cursor.execute(sql, valores)
+    conexion.commit()
+    cursor.close()
+    conexion.close()
+
